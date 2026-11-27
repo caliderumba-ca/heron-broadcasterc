@@ -4680,3 +4680,134 @@ ul.held {
 output {
   display: block;
 }
+
+/* Cartwall below the two decks on On air */
+.cartwall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.55rem;
+}
+
+.cartwall-pad {
+  position: relative;
+  display: flex;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--pad-color, var(--fx));
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  overflow: hidden;
+  transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.cartwall-pad:hover {
+  border-color: var(--pad-color, var(--fx));
+}
+
+.cartwall-pad.is-playing {
+  background: color-mix(in srgb, var(--on-air) 14%, var(--surface));
+  border-color: var(--on-air);
+  border-left-color: var(--on-air);
+}
+
+.cartwall-pad-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cartwall-pad-btn:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.cartwall-pad-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.cartwall-hotkey {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.25rem;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.cartwall-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cartwall-playing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--on-air);
+  text-transform: uppercase;
+}
+
+.cartwall-pad-actions {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  display: flex;
+  gap: 0.15rem;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-radius: 5px;
+  padding: 0.1rem;
+}
+
+.cartwall-pad:hover .cartwall-pad-actions,
+.cartwall-pad-actions:focus-within {
+  opacity: 1;
+}
+
+.cartwall-action-btn {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cartwall-action-btn:hover {
+  background: var(--surface-2);
+  color: var(--fg);
+}
+
+.cartwall-action-btn.is-danger:hover {
+  background: var(--bad-soft);
+  color: var(--bad);
+}

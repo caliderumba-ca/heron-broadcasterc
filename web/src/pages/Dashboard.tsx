@@ -13,6 +13,7 @@ import { MatchOnAir } from "../components/Match";
 import { NowLikes } from "../components/Likes";
 import { QueueList } from "../components/QueueList";
 import { TrackSearch } from "../components/TrackSearch";
+import { Cartwall } from "../components/Cartwall";
 import { Card, ConfirmButton, Empty, Icon, Modal, PageHead } from "../components/ui";
 import { CategoryChips, type CategoryRef, useTrackCategories } from "../components/TrackCategories";
 import { type PlainKey, number, rich, t } from "../i18n";
@@ -141,6 +142,14 @@ export function Dashboard() {
               />
             ))}
           </div>
+
+          <Cartwall
+            canOperate={canOperate}
+            activeTrackId={fx?.entry?.track.track_id ?? null}
+            playingPending={playFx.isPending}
+            onPlay={(trackId) => playFx.mutate(trackId)}
+            onStop={() => stopFx.mutate(undefined)}
+          />
 
           <Card
             title={t("dashboard.upNext")}
